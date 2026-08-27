@@ -1,0 +1,133 @@
+/* ===================================================
+   CBM 株式会社 — 規約系ページ（プライバシーポリシー等）
+   =================================================== */
+
+/* ページ見出し（ネイビーの帯） */
+.legal-head {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 20% 40%, rgba(31,111,178,.35) 0%, rgba(18,58,99,0) 60%),
+    linear-gradient(135deg, var(--navy-900) 0%, var(--navy) 60%, var(--navy-700) 100%);
+  color: #fff;
+  padding: calc(var(--header-h) + 56px) 0 64px;
+}
+.breadcrumb {
+  font-size: 12.5px;
+  color: rgba(255,255,255,.62);
+  margin-bottom: 26px;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.breadcrumb a { color: rgba(255,255,255,.8); text-decoration: none; transition: color .2s; }
+.breadcrumb a:hover { color: #fff; text-decoration: underline; }
+.legal-title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 6px 0 20px;
+  letter-spacing: .01em;
+}
+.legal-lead {
+  font-size: clamp(13.5px, 1.15vw, 15.5px);
+  line-height: 2;
+  color: rgba(255,255,255,.82);
+  margin: 0;
+  max-width: 60em;
+}
+
+/* 本文 */
+.legal-body { background: var(--bg); }
+.legal-wrap { max-width: 880px; }
+
+.legal-block {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.legal-block:last-of-type { border-bottom: none; }
+.legal-block h2 {
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 16px;
+  padding-left: 14px;
+  border-left: 4px solid var(--blue);
+  line-height: 1.5;
+}
+.legal-block p {
+  font-size: 14.5px;
+  line-height: 2;
+  color: var(--ink-mute);
+  margin: 0 0 14px;
+}
+.legal-block p:last-child { margin-bottom: 0; }
+
+.legal-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.legal-list li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--ink-mute);
+}
+.legal-list li::before {
+  content: "";
+  position: absolute; left: 3px; top: .72em;
+  width: 8px; height: 8px;
+  background: var(--blue);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.legal-note {
+  font-size: 13px !important;
+  color: var(--ink-soft) !important;
+}
+
+/* 事業者情報 */
+.legal-dl {
+  margin: 4px 0 18px;
+  border-top: 1px solid var(--line);
+}
+.legal-dl > div {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.legal-dl dt {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.legal-dl dd {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-mute);
+  line-height: 1.9;
+}
+.legal-dl dd a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.legal-dl dd a:hover { color: var(--navy); }
+
+.legal-updated {
+  font-size: 13px !important;
+  color: var(--ink-soft) !important;
+  line-height: 1.9 !important;
+}
+
+.legal-back {
+  padding: 40px 0 8px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  .legal-head { padding: calc(var(--header-h-mobile) + 40px) 0 44px; }
+  .legal-dl > div { grid-template-columns: 1fr; gap: 4px; }
+  .legal-block { padding: 26px 0; }
+}

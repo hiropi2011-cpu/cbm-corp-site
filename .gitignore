@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# エディタ
+.vscode/
+.idea/
+
+# バックアップ・作業ファイル
+*.bak
+*.unused
+*.tmp
