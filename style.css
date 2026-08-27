@@ -1460,3 +1460,18 @@ button { font-family: inherit; }
 @media (max-width: 640px) {
   .svc-link { width: 100%; padding: 14px 18px; }  /* スマホは押しやすい横幅いっぱいに */
 }
+
+/* ===================================================
+   スマホの見出し改行を制御（2026-07-27）
+   狭い画面で「コンサルティングと」の途中で折れていたため、
+   「コンサルティングと／知財で、／次の一手を。」の3行に固定
+   =================================================== */
+.sp-only { display: none; }
+@media (max-width: 720px) {
+  .sp-only { display: inline; }
+  .hero-title {
+    word-break: keep-all;      /* 単語の途中で折らない */
+    overflow-wrap: normal;
+    text-wrap: nowrap;         /* 自動バランス調整を切り、指定した改行だけを使う */
+  }
+}
