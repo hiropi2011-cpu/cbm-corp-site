@@ -21,6 +21,9 @@
   const toggle = document.querySelector('.nav-toggle');
   const drawer = document.getElementById('mobile-drawer');
   if (toggle && drawer) {
+    // ヘッダーの backdrop-filter が position:fixed の基準になってしまい
+    // ドロワーがヘッダー内に閉じ込められるため、body直下へ移動する
+    if (drawer.parentElement !== document.body) document.body.appendChild(drawer);
     const closeDrawer = () => {
       toggle.setAttribute('aria-expanded', 'false');
       drawer.hidden = true;
