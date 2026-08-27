@@ -39,6 +39,14 @@
     drawer.querySelectorAll('a').forEach((a) => {
       a.addEventListener('click', () => closeDrawer());
     });
+    // 背景の幕（drawer自身の余白部分＝::before）をタップで閉じる
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer) closeDrawer();
+    });
+    // Escキーで閉じる
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') closeDrawer();
+    });
     // Close when resizing back to desktop
     window.addEventListener('resize', () => {
       if (window.innerWidth > 960) closeDrawer();

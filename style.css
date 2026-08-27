@@ -1332,3 +1332,49 @@ button { font-family: inherit; }
   opacity: 0;
   pointer-events: none;
 }
+
+/* ===================================================
+   モバイルメニューを「右寄せパネル」に変更（2026-07-27）
+   画面全面ではなく、右側にスライドインする細いドロワー
+   =================================================== */
+.mobile-drawer {
+  position: fixed;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  width: clamp(240px, 34vw, 320px);   /* 大画面では約1/3。文字が切れない下限は240px */
+  padding: 14px 20px 28px;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: #fff;
+  box-shadow: -18px 0 44px rgba(9, 28, 50, .20);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 99;                         /* ヘッダー(100)の下に潜り込ませる */
+  animation: drawerSlideIn .26s cubic-bezier(.22,.7,.3,1) both;
+}
+/* 背景を薄暗くする幕（クリックで閉じる） */
+.mobile-drawer::before {
+  content: "";
+  position: fixed;
+  top: var(--header-h);
+  left: 0; right: 0; bottom: 0;
+  background: rgba(9, 28, 50, .42);
+  z-index: -1;
+  animation: drawerFadeIn .26s ease both;
+}
+@keyframes drawerSlideIn {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes drawerFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.mobile-drawer ul { margin-bottom: 18px; }
+.mobile-drawer a { padding: 13px 2px; font-size: 15px; }
+.mobile-drawer .btn-block { font-size: 14px; padding: 13px 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-drawer, .mobile-drawer::before { animation: none; }
+}
