@@ -1400,3 +1400,63 @@ button { font-family: inherit; }
   .hero-title { text-shadow: 0 2px 18px rgba(6,20,36,.55); }
   .hero-sub { text-shadow: 0 1px 12px rgba(6,20,36,.5); }
 }
+
+/* ===================================================
+   事業カードの「詳しく見る」をボタン化（2026-07-27）
+   テキストリンクだと気づかれにくいため、押せる見た目に
+   =================================================== */
+.svc-link {
+  /* テキストリンク時代の指定を上書き */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: auto;              /* カード下端に揃える */
+  padding: 12px 22px;
+  border: 1.5px solid var(--blue);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  transition: background .25s ease, color .25s ease, border-color .25s ease,
+              box-shadow .25s ease, transform .2s ease, gap .2s ease;
+}
+.svc-link span { transition: transform .25s ease; }
+.svc-link:hover {
+  gap: 12px;
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  box-shadow: 0 8px 20px rgba(31, 111, 178, .28);
+}
+.svc-link:hover span { transform: translateX(2px); }
+.svc-link:active { transform: translateY(1px); }
+.svc-link:focus-visible {
+  outline: 3px solid rgba(31, 111, 178, .35);
+  outline-offset: 2px;
+}
+
+/* 1枚目（NEW・知財ライセンス）は塗りボタンでさらに目立たせる */
+.svc-card-featured .svc-link {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  box-shadow: 0 6px 16px rgba(31, 111, 178, .24);
+}
+.svc-card-featured .svc-link:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  box-shadow: 0 10px 24px rgba(18, 58, 99, .32);
+}
+
+/* カード内で説明文とボタンの間隔を確保 */
+.svc-desc { margin-bottom: 22px; }
+
+@media (max-width: 640px) {
+  .svc-link { width: 100%; padding: 14px 18px; }  /* スマホは押しやすい横幅いっぱいに */
+}
