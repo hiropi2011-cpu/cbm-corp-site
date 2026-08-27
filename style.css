@@ -1378,3 +1378,25 @@ button { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .mobile-drawer, .mobile-drawer::before { animation: none; }
 }
+
+/* ===================================================
+   スマホのヒーロー：背景写真が暗く沈んでいたため明度を上げる
+   （2026-07-27）実効87%の暗幕 → 約58%へ。文字の可読性は確保
+   =================================================== */
+@media (max-width: 960px) {
+  .hero-veil {
+    background:
+      linear-gradient(180deg,
+        rgba(9,28,50,.74) 0%,
+        rgba(9,28,50,.52) 38%,
+        rgba(9,28,50,.58) 72%,
+        rgba(9,28,50,.88) 100%);
+  }
+  /* 図面・製図道具が写る位置を見せる */
+  .hero-photo-bg { background-position: 56% 46%; }
+  /* ナイトの線も少し起こす */
+  .hero-knight img { opacity: .55; }
+  /* 明るくなった分、見出しの視認性を影で補強 */
+  .hero-title { text-shadow: 0 2px 18px rgba(6,20,36,.55); }
+  .hero-sub { text-shadow: 0 1px 12px rgba(6,20,36,.5); }
+}
