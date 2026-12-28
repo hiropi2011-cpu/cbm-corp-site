@@ -1630,3 +1630,162 @@ button { font-family: inherit; }
   .apps-proof { padding: 30px 22px; }
   .apps-proof p { font-size: 15px; }
 }
+
+/* ============================================
+   ヒーロー右側：特注アプリのカード（hero-app）
+   ============================================ */
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 56px;
+  align-items: center;
+}
+.hero-copy { max-width: 640px; }
+
+.hero-app {
+  position: relative;
+  padding: 30px 30px 26px;
+  background: rgba(10, 30, 54, .56);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 18px;
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .34);
+}
+.hero-app::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 46%);
+  pointer-events: none;
+}
+.hero-app__label {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 5px 12px;
+  background: var(--blue);
+  border-radius: 999px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: #fff;
+}
+.hero-app__title {
+  margin: 0 0 14px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: .01em;
+  color: #fff;
+}
+.hero-app__lead {
+  margin: 0 0 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,.18);
+  font-size: 13.5px;
+  line-height: 1.92;
+  color: rgba(255,255,255,.82);
+}
+.hero-app__list {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hero-app__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hero-app__ico {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 9px;
+  color: #8fc4f0;
+}
+.hero-app__name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff;
+}
+.hero-app__name em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255,255,255,.62);
+}
+.hero-app__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hero-app__price {
+  margin: 0;
+  font-size: 12.5px;
+  letter-spacing: .01em;
+  color: rgba(255,255,255,.72);
+}
+.hero-app__price strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+.hero-app__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  background: #fff;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.hero-app__btn:hover {
+  background: var(--bg-cool);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.26);
+}
+
+@media (max-width: 1180px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; }
+  .hero-app { padding: 26px 24px 24px; }
+  .hero-app__title { font-size: 27px; }
+}
+@media (max-width: 1000px) {
+  .hero-inner { display: block; }
+  .hero-copy { max-width: 100%; }
+  .hero-app {
+    margin-top: 40px;
+    max-width: 520px;
+  }
+}
+@media (max-width: 600px) {
+  .hero-app { margin-top: 32px; padding: 24px 20px 22px; border-radius: 15px; }
+  .hero-app__title { font-size: 24px; }
+  .hero-app__lead { font-size: 13px; line-height: 1.85; }
+  .hero-app__name { font-size: 14.5px; }
+}
+
+/* カードと横並びになる幅では、見出しが「コンサルティ」で折り返さないよう縮める */
+@media (min-width: 1001px) {
+  .hero-copy { max-width: 700px; }
+  .hero-title { font-size: clamp(34px, 4.2vw, 50px); }
+  .hero-sub { font-size: clamp(14px, 1.3vw, 16px); max-width: 640px; margin-bottom: 32px; }
+  .hero { min-height: 720px; }
+}
