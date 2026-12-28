@@ -11,7 +11,7 @@
   services/                 事業ごとの詳細ページ
     01-license.html         知財・特許ライセンス
     02-consulting.html      事業コンサルティング
-    03-it.html              ITコーディネート＆デベロップメント
+    03-apps.html              現場業務アプリの開発・提供
     04-branding.html        ブランディング＆ポジショニング分析
     05-matching.html        ビジネスマッチング
     page.css                サブページ用の追加スタイル
