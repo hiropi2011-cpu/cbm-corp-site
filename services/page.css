@@ -521,3 +521,15 @@
 @media (max-width: 360px) {
   .subpage-title { font-size: 24px; }
 }
+
+/* 狭い画面で、英字ラベルが丸枠からはみ出さないように */
+@media (max-width: 560px) {
+  .subpage-num {
+    font-size: 10px;
+    letter-spacing: .14em;
+    padding: 5px 11px;
+  }
+}
+@media (max-width: 400px) {
+  .subpage-num { font-size: 9px; letter-spacing: .1em; padding: 5px 10px; }
+}
