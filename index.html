@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27"/>
+<link rel="stylesheet" href="style.css?v=28"/>
   <script src="/js/analytics.js?v=20261229" defer></script>
 </head>
 <body>
@@ -205,7 +205,7 @@
         <div class="svc-icon"><img src="assets/generated/icon_3.png" alt=""/></div>
         <h3 class="svc-title">現場業務アプリの開発・提供</h3>
         <p class="svc-desc">
-          既製のソフトが合わないなら、合うものをつくる。作業割当・図面拾いなど、すでに現場で毎日使われているアプリを土台に、御社の業務に仕立て直します。初期50万円〜。
+          既製のソフトが合わないなら、合うものをつくる。作業割当・図面拾いなど、実際の工事会社の業務をもとに作ったアプリを土台に、御社の業務に仕立て直します。初期50万円〜。
         </p>
         <a href="services/03-apps.html" class="svc-link">詳しく見る <span aria-hidden="true">→</span></a>
       </article>
@@ -416,7 +416,7 @@
     </div>
     <h2 class="section-title">現場で動いているアプリ</h2>
     <p class="section-lead">
-      カタログではありません。いま、お客様の現場で毎日使われているものです。
+      カタログではありません。実際の工事会社の仕事をもとに作ったアプリです。
     </p>
 
     <p class="apps-intro">
@@ -425,13 +425,11 @@
       CBMは逆です。<strong>お客様の今のやり方に、ソフトのほうを合わせます。</strong>
     </p>
 
-    <div class="apps-grid">
+    <div class="apps-grid apps-grid--rows">
 
-      <article class="apps-card">
-        <div class="apps-card__photo">
-          <img src="assets/photos/app_field.jpg" alt="現場でタブレットを使う作業員" loading="lazy"/>
-        </div>
-        <div class="apps-card__head">
+      <article class="apps-card apps-card--row">
+        <div class="apps-card__text">
+          <div class="apps-card__head">
           <span class="apps-card__no">01</span>
           <h3 class="apps-card__title">作業割当アプリ</h3>
         </div>
@@ -440,7 +438,9 @@
           「誰を、どの現場に、何人で」。この組み合わせを毎週Excelで組み直していませんか。
           人の資格・経験・移動距離・稼働状況をふまえて、<strong>班分けと割当を一画面で</strong>行えます。
         </p>
-        <div class="apps-card__for">
+        </div>
+        <div class="apps-card__side">
+          <div class="apps-card__for">
           <span class="apps-card__for-label">向いている会社</span>
           <p>工事会社／設備メンテナンス／エアコンクリーニング／家事代行／警備／訪問介護<br/>
           — スタッフを抱え、案件を振り分けるすべての業種</p>
@@ -449,13 +449,20 @@
           シフト管理のサービスは数多くありますが、その多くは「誰がいつ働くか」まで。
           「誰がどの案件を持つか」までは踏み込めていません。そこを埋めるアプリです。
         </p>
+        </div>
+        <figure class="app-screen">
+          <div class="app-screen__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/apps/wariate_sp.webp" width="1080" height="1350"/>
+            <img src="assets/apps/wariate_pc.webp" width="1920" height="1200" alt="作業割当アプリの画面。班ごとの1日の予定が時間の帯で並び、右側に未割当の案件と割当の提案が出ている" loading="lazy"/>
+          </picture>
+          <figcaption>画面はイメージです。氏名・会社名・案件はすべて架空です。</figcaption>
+        </figure>
       </article>
 
-      <article class="apps-card">
-        <div class="apps-card__photo">
-          <img src="assets/photos/app_desk.jpg" alt="机に広げられた図面と道具" loading="lazy"/>
-        </div>
-        <div class="apps-card__head">
+      <article class="apps-card apps-card--row">
+        <div class="apps-card__text">
+          <div class="apps-card__head">
           <span class="apps-card__no">02</span>
           <h3 class="apps-card__title">図面拾いアプリ</h3>
         </div>
@@ -464,7 +471,9 @@
           積算の前段にある「拾い」。定規を当てて数え、Excelに転記する作業を、画面上で完結させます。
           凡例は設備ごとに違い、支給品も拾う必要がある。<strong>現場の実務どおりの数え方</strong>で作られています。
         </p>
-        <div class="apps-card__for">
+        </div>
+        <div class="apps-card__side">
+          <div class="apps-card__for">
           <span class="apps-card__for-label">向いている会社</span>
           <p>電気工事／通信設備／空調・衛生設備／内装<br/>
           — 図面から数量を拾うすべての工事会社</p>
@@ -473,13 +482,22 @@
           図面の縮尺と寸法から実寸を読み取り、拾い漏れを防ぎます。
           紙の図面をなぞる作業から解放されます。
         </p>
+        </div>
+        <figure class="app-screen">
+          <div class="app-screen__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <picture>
+            <source media="(max-width: 700px)" srcset="assets/apps/hiroi_sp.webp" width="1080" height="1350"/>
+            <img src="assets/apps/hiroi_pc.webp" width="1920" height="1200" alt="図面拾いアプリの画面。平面図の上に拾った機器の印が付き、右側に数量と材料の長さが出ている" loading="lazy"/>
+          </picture>
+          <figcaption>画面はイメージです。氏名・会社名・案件はすべて架空です。</figcaption>
+        </figure>
       </article>
 
     </div>
 
     <div class="apps-proof">
       <p>
-        いずれも、<strong>実際の中小企業の現場で、毎日の業務に使われています。</strong><br/>
+        いずれも、<strong>実際の中小企業の仕事をもとに作っています。</strong><br/>
         机上の試作品ではありません。
       </p>
       <a href="services/03-apps.html" class="btn btn-primary">
@@ -541,16 +559,23 @@
 
 <!-- ============ CTA BAND ============ -->
 <section class="cta-band" aria-label="特注アプリのご相談">
-  <div class="cta-band-media" aria-hidden="true">
-    <img src="assets/photos/cta_apps.jpg" alt="" loading="lazy"/>
-    <div class="cta-band-veil"></div>
+  <div class="cta-split">
+    <figure class="cta-split__desk">
+      <img src="assets/photos/cta_desk.jpg" alt="オフィスでパソコンに向かう人の後ろ姿" loading="lazy"/>
+      <figcaption>オフィスの業務</figcaption>
+    </figure>
+    <figure class="cta-split__field">
+      <img src="assets/photos/cta_field.jpg" alt="建物の前でタブレットを持つ作業員の後ろ姿" loading="lazy"/>
+      <figcaption>現場の業務</figcaption>
+    </figure>
+    <span class="cta-split__slash" aria-hidden="true"></span>
   </div>
   <div class="wrap cta-band-inner">
     <p class="cta-band-eyebrow">FULLY CUSTOM</p>
     <h2 class="cta-band-title">その現場に、<span class="accent">次の一手</span>を。</h2>
     <p class="cta-band-lead">
-      既製のソフトに、業務を合わせる必要はありません。<br class="pc-only"/>
-      すでに現場で動いているアプリを土台に、御社専用に仕立てます。<br class="pc-only"/>
+      既製のソフトに、<br class="cta-br"/>業務を合わせる必要はありません。<br/>
+      すでに現場で動いているアプリを土台に、<br class="cta-br"/>御社専用に仕立てます。<br/>
       初回のご相談・お見積りは無料です。
     </p>
     <a href="#contact" class="btn btn-primary btn-lg">

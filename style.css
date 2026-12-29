@@ -1171,19 +1171,6 @@ button { font-family: inherit; }
   overflow: hidden;
   background: var(--navy-900);
 }
-.cta-band-media { position: absolute; inset: 0; z-index: -2; }
-.cta-band-media img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.cta-band-veil {
-  position: absolute; inset: 0;
-  background:
-    /* 2026-12-29 夜景の写真に替えたので、右側の明るい部分の覆いを少し濃くした（文字が沈まないように） */
-    linear-gradient(90deg, rgba(13,44,75,.94) 0%, rgba(13,44,75,.86) 45%, rgba(13,44,75,.68) 100%);
-  z-index: -1;
-}
 .cta-band-inner { position: relative; color: var(--white); max-width: var(--wrap); }
 .cta-band-eyebrow {
   font-family: var(--ff-en);
@@ -1212,9 +1199,6 @@ button { font-family: inherit; }
 @media (max-width: 860px) {
   .usecase-grid { grid-template-columns: 1fr; gap: 20px; }
   .company-photo { aspect-ratio: 16 / 9; margin-top: 32px; }
-  .cta-band-veil {
-    background: linear-gradient(180deg, rgba(13,44,75,.88) 0%, rgba(13,44,75,.78) 100%);
-  }
 }
 /* 会社概要の写真：人物が入ったので明るさ寄りに調整 */
 .company-photo img { filter: saturate(.95) contrast(1.02); }
@@ -1224,14 +1208,6 @@ button { font-family: inherit; }
 /* 導入シーンも明るい写真になったのでベールを軽く */
 .usecase-media::after {
   background: linear-gradient(180deg, rgba(18,58,99,.04) 0%, rgba(18,58,99,.16) 100%);
-}
-/* CTA帯：右の端末の光を活かし、左に文字が乗るよう調整 */
-.cta-band-media img { object-position: center right; }
-.cta-band-veil {
-  background: linear-gradient(90deg, rgba(9,32,56,.95) 0%, rgba(9,32,56,.86) 38%, rgba(9,32,56,.42) 68%, rgba(9,32,56,.25) 100%);
-}
-@media (max-width: 860px) {
-  .cta-band-veil { background: linear-gradient(180deg, rgba(9,32,56,.90) 0%, rgba(9,32,56,.80) 100%); }
 }
 
 
@@ -1812,4 +1788,71 @@ button { font-family: inherit; }
 .apps-card:hover .apps-card__photo img { transform: scale(1.04); }
 @media (max-width: 900px) {
   .apps-card__photo { margin: 0 -24px 22px; height: 160px; }
+}
+
+
+/* ===== 2026-12-29 ページ下の帯：左に文字、右に「デスクワーク／現場」を斜めに分けて並べる ===== */
+.cta-split { position: absolute; top: 0; bottom: 0; right: 0; left: calc(50% + 24px); }
+.cta-split figure { position: absolute; inset: 0; margin: 0; }
+.cta-split img { position: absolute; top: 0; height: 100%; object-fit: cover; object-position: center 28%; }
+.cta-split__desk { clip-path: polygon(10% 0, 57% 0, 47% 100%, 0 100%); }
+.cta-split__desk img { left: 0; width: 57%; }
+.cta-split__field { clip-path: polygon(58.2% 0, 100% 0, 100% 100%, 48.2% 100%); }
+.cta-split__field img { left: 47%; width: 53%; }
+.cta-split__slash { position: absolute; inset: 0; background: #6fb2ea; clip-path: polygon(57% 0, 58.2% 0, 48.2% 100%, 47% 100%); }
+.cta-split figcaption {
+  position: absolute; bottom: 16px; padding: 6px 12px; border-radius: 4px;
+  background: rgba(9,32,56,.84); color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.cta-split__desk figcaption { left: 4%; }
+.cta-split__field figcaption { right: 16px; }
+@media (max-width: 860px) {
+  .cta-band { display: flex; flex-direction: column; padding: 64px 0 0; }
+  .cta-band-inner { order: 1; width: 100%; padding-bottom: 40px; }
+  .cta-split { order: 2; position: relative; left: 0; width: 100%; height: 260px; }
+  .cta-split__desk { clip-path: polygon(0 0, 55% 0, 45% 100%, 0 100%); }
+  .cta-split__desk img { width: 55%; }
+  .cta-split__field { clip-path: polygon(57% 0, 100% 0, 100% 100%, 47% 100%); }
+  .cta-split__field img { left: 45%; width: 55%; }
+  .cta-split__slash { clip-path: polygon(55% 0, 57% 0, 47% 100%, 45% 100%); }
+  .cta-split figcaption { bottom: 10px; font-size: 12px; padding: 4px 9px; }
+  .cta-split__desk figcaption { left: 10px; }
+  .cta-split__field figcaption { right: 10px; }
+}
+
+/* ===== 2026-12-29 アプリの画面（架空のデータ） ===== */
+.apps-grid.apps-grid--rows { grid-template-columns: 1fr; gap: 32px; }
+.apps-card--row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 40px; align-items: start; }
+.apps-card--row:hover { transform: none; }
+.apps-card--row .apps-card__for { margin-top: 0; }
+.apps-card--row .app-screen { grid-column: 1 / -1; }
+.app-screen {
+  margin: 26px 0 0; overflow: hidden; border: 1px solid #d5dfea; border-radius: 12px; background: #f3f5f8;
+  box-shadow: 0 22px 44px -28px rgba(13,44,75,.5);
+}
+.app-screen__bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; background: #e8eef4; border-bottom: 1px solid #d5dfea; }
+.app-screen__bar i { width: 9px; height: 9px; border-radius: 50%; background: #bcc8d6; }
+.app-screen img { display: block; width: 100%; height: auto; }
+.app-screen figcaption { padding: 8px 12px; background: #fff; border-top: 1px solid #e1e7ee; font-size: 12px; line-height: 1.6; color: #6b7a8c; text-align: right; }
+.app-screens { display: grid; gap: 24px; margin: 28px 0; }
+.app-screens .app-screen { margin: 0; }
+@media (max-width: 860px) {
+  .apps-card--row { grid-template-columns: 1fr; }
+  .apps-card--row .apps-card__side { margin-top: 4px; }
+  .app-screen { margin-top: 18px; }
+}
+.apps-card.apps-card--row { padding-top: 36px; }
+@media (max-width: 860px) { .apps-card.apps-card--row { padding-top: 28px; } }
+/* 特許の欄の色帯が、縦の送り棒がある画面で横に少しはみ出していたのを止める */
+.section-patent { overflow-x: clip; }
+/* 帯の本文：幅が狭いときは読点で折る（1文字だけ次の行に落ちないように） */
+.cta-br { display: none; }
+@media (max-width: 1150px) { .cta-br { display: inline; } }
+/* 上のメニューが961〜1150pxの幅で縦書きのように崩れていたのを直す（2026-12-29） */
+.global-nav a { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1150px) {
+  .header-inner { gap: 12px; }
+  .global-nav ul { gap: 0; }
+  .global-nav a { padding-left: 7px; padding-right: 7px; font-size: 12.5px; }
+  .btn-header { padding: 9px 13px; font-size: 12.5px; white-space: nowrap; }
 }
