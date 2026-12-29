@@ -1785,7 +1785,9 @@ button { font-family: inherit; }
 /* カードと横並びになる幅では、見出しが「コンサルティ」で折り返さないよう縮める */
 @media (min-width: 1001px) {
   .hero-copy { max-width: 700px; }
-  .hero-title { font-size: clamp(34px, 4.2vw, 50px); }
+  /* 2026-12-29 キャッチを「AIと知財で、次の一手を。」に短縮したため、文字を元の大きさに戻した
+     （以前「コンサルティ」で折り返した対策として小さくしていた） */
+  .hero-title { font-size: clamp(36px, 5.0vw, 58px); }
   .hero-sub { font-size: clamp(14px, 1.3vw, 16px); max-width: 640px; margin-bottom: 32px; }
   .hero { min-height: 720px; }
 }
