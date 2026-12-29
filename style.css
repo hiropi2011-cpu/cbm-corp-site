@@ -1856,3 +1856,19 @@ button { font-family: inherit; }
   .global-nav a { padding-left: 7px; padding-right: 7px; font-size: 12.5px; }
   .btn-header { padding: 9px 13px; font-size: 12.5px; white-space: nowrap; }
 }
+/* 短縮の目安（数字の見せ方）2026-12-29 */
+.app-effect { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 32px; row-gap: 8px; align-items: center; margin-top: 22px; padding: 22px 26px; background: var(--bg-cool); border-left: 4px solid var(--blue); border-radius: 10px; }
+.app-effect__label { grid-column: 1 / -1; margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--blue); }
+.app-effect__figure { display: flex; align-items: baseline; gap: 12px; margin: 0; white-space: nowrap; color: var(--navy); }
+.app-effect__from { font-size: 19px; font-weight: 700; color: #6b7a8c; }
+.app-effect__arrow { font-size: 22px; font-weight: 700; color: var(--blue); }
+.app-effect__to strong { font-size: 40px; font-weight: 900; line-height: 1.1; color: var(--blue); }
+.app-effect__to small { display: block; font-size: 12.5px; font-weight: 700; text-align: right; }
+.app-effect__text { margin: 0; font-size: 14px; line-height: 1.9; }
+.app-screens .app-effect { margin: 0 0 -12px; }
+@media (max-width: 860px) {
+  .app-effect { grid-template-columns: 1fr; padding: 18px 18px 16px; }
+  .app-effect__figure { gap: 8px; }
+  .app-effect__from { font-size: 16px; }
+  .app-effect__to strong { font-size: 32px; }
+}
