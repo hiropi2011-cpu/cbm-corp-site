@@ -1,6 +1,6 @@
 /* アプリ画面を、メニューの順に自動で切り替える */
 (function () {
-  var INTERVAL = 1200;
+  var INTERVAL = 2000;
   document.querySelectorAll('[data-slides]').forEach(function (box) {
     var slides = box.querySelectorAll('.app-slide');
     var tabs = box.querySelectorAll('[data-i]');
