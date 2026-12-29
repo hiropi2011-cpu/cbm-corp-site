@@ -1180,7 +1180,8 @@ button { font-family: inherit; }
 .cta-band-veil {
   position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(13,44,75,.94) 0%, rgba(13,44,75,.80) 45%, rgba(13,44,75,.55) 100%);
+    /* 2026-12-29 夜景の写真に替えたので、右側の明るい部分の覆いを少し濃くした（文字が沈まないように） */
+    linear-gradient(90deg, rgba(13,44,75,.94) 0%, rgba(13,44,75,.86) 45%, rgba(13,44,75,.68) 100%);
   z-index: -1;
 }
 .cta-band-inner { position: relative; color: var(--white); max-width: var(--wrap); }
