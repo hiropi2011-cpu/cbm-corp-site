@@ -130,6 +130,15 @@
         .then(function (res) {
           if (!res.ok) throw new Error('送信に失敗しました');
           form.hidden = true;
+          // アクセス解析：お問い合わせ完了を記録（解析が動いていないときは何もしない）
+          try {
+            if (window.gtag) {
+              var typeEl = form.querySelector('[name="ご用件"]');
+              window.gtag('event', 'generate_lead', {
+                form_type: typeEl ? typeEl.value : 'unknown'
+              });
+            }
+          } catch (e) {}
           if (success) {
             success.hidden = false;
             success.scrollIntoView({ behavior: 'smooth', block: 'center' });
