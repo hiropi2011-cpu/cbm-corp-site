@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=29"/>
+<link rel="stylesheet" href="../style.css?v=30"/>
 <link rel="stylesheet" href="page.css?v=1"/>
   <script src="/js/analytics.js?v=20261229" defer></script>
 </head>
@@ -127,26 +127,88 @@
           <p class="app-effect__figure"><span class="app-effect__from">半日近く</span><span class="app-effect__arrow" aria-label="から">→</span><span class="app-effect__to"><strong>30〜40分</strong><small>程度になる見込み</small></span></p>
           <p class="app-effect__text">毎日約50件の案件を、約30人に割り振る作業。ベテラン社員が半日近くかけていた仕事が、<strong>30〜40分程度になる見込み</strong>です。「その人にしかできない」状態の解消につながります。</p>
         </div>
-        <figure class="app-screen">
+        <figure class="app-screen" data-slides>
           <div class="app-screen__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <picture>
-            <source media="(max-width: 700px)" srcset="../assets/apps/wariate_sp.webp" width="1080" height="1350"/>
-            <img src="../assets/apps/wariate_pc.webp" width="1920" height="1200" alt="作業割当アプリの画面。班ごとの1日の予定が時間の帯で並び、右側に未割当の案件と割当の提案が出ている" loading="lazy"/>
-          </picture>
-          <figcaption>画面はイメージです。氏名・会社名・案件はすべて架空です。</figcaption>
+          <div class="app-slides">
+            <picture class="app-slide is-on">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/w1_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/w1_pc.webp" width="1920" height="1200" alt="作業割当アプリの「ホーム」画面のイメージ" loading="lazy"/>
+            </picture>
+            <picture class="app-slide">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/w2_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/w2_pc.webp" width="1920" height="1200" alt="作業割当アプリの「受付票の読み取り」画面のイメージ" loading="lazy"/>
+            </picture>
+            <picture class="app-slide">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/w3_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/w3_pc.webp" width="1920" height="1200" alt="作業割当アプリの「割当ボード」画面のイメージ" loading="lazy"/>
+            </picture>
+            <picture class="app-slide">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/w4_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/w4_pc.webp" width="1920" height="1200" alt="作業割当アプリの「スタッフ名簿」画面のイメージ" loading="lazy"/>
+            </picture>
+            <picture class="app-slide">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/w5_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/w5_pc.webp" width="1920" height="1200" alt="作業割当アプリの「印刷・共有」画面のイメージ" loading="lazy"/>
+            </picture>
+            <picture class="app-slide">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/w6_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/w6_pc.webp" width="1920" height="1200" alt="作業割当アプリの「割当の決まり」画面のイメージ" loading="lazy"/>
+            </picture>
+          </div>
+          <div class="app-slides__nav" role="group" aria-label="作業割当アプリの画面を選ぶ">
+            <button type="button" class="app-slides__play">❚❚ 停止</button>
+            <button type="button" data-i="0" class="is-on" aria-pressed="true">ホーム</button>
+            <button type="button" data-i="1" aria-pressed="false">受付票の読み取り</button>
+            <button type="button" data-i="2" aria-pressed="false">割当ボード</button>
+            <button type="button" data-i="3" aria-pressed="false">スタッフ名簿</button>
+            <button type="button" data-i="4" aria-pressed="false">印刷・共有</button>
+            <button type="button" data-i="5" aria-pressed="false">割当の決まり</button>
+          </div>
+          <figcaption>画面は完成イメージです。氏名・会社名・案件・金額はすべて架空です。</figcaption>
         </figure>
         <div class="app-effect">
           <p class="app-effect__label">図面拾いアプリ｜短縮の目安</p>
           <p class="app-effect__figure"><span class="app-effect__from">8時間ほど</span><span class="app-effect__arrow" aria-label="から">→</span><span class="app-effect__to"><strong>1時間</strong><small>程度になる見込み</small></span></p>
           <p class="app-effect__text">8時間ほどかかる拾い作業が、<strong>1時間程度になる見込み</strong>です（図面や工事の内容により変わります）。</p>
         </div>
-        <figure class="app-screen">
+        <figure class="app-screen" data-slides>
           <div class="app-screen__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <picture>
-            <source media="(max-width: 700px)" srcset="../assets/apps/hiroi_sp.webp" width="1080" height="1350"/>
-            <img src="../assets/apps/hiroi_pc.webp" width="1920" height="1200" alt="図面拾いアプリの画面。平面図の上に拾った機器の印が付き、右側に数量と材料の長さが出ている" loading="lazy"/>
-          </picture>
-          <figcaption>画面はイメージです。氏名・会社名・案件はすべて架空です。</figcaption>
+          <div class="app-slides">
+            <picture class="app-slide is-on">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/h1_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/h1_pc.webp" width="1920" height="1200" alt="図面拾いアプリの「案件一覧」画面のイメージ" loading="lazy"/>
+            </picture>
+            <picture class="app-slide">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/h2_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/h2_pc.webp" width="1920" height="1200" alt="図面拾いアプリの「図面と拾い」画面のイメージ" loading="lazy"/>
+            </picture>
+            <picture class="app-slide">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/h3_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/h3_pc.webp" width="1920" height="1200" alt="図面拾いアプリの「材料の集計」画面のイメージ" loading="lazy"/>
+            </picture>
+            <picture class="app-slide">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/h4_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/h4_pc.webp" width="1920" height="1200" alt="図面拾いアプリの「見積の下書き」画面のイメージ" loading="lazy"/>
+            </picture>
+            <picture class="app-slide">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/h5_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/h5_pc.webp" width="1920" height="1200" alt="図面拾いアプリの「出力」画面のイメージ" loading="lazy"/>
+            </picture>
+            <picture class="app-slide">
+              <source media="(max-width: 700px)" srcset="../assets/apps/slides/h6_sp.webp" width="1080" height="1350"/>
+              <img src="../assets/apps/slides/h6_pc.webp" width="1920" height="1200" alt="図面拾いアプリの「拾いの決まり」画面のイメージ" loading="lazy"/>
+            </picture>
+          </div>
+          <div class="app-slides__nav" role="group" aria-label="図面拾いアプリの画面を選ぶ">
+            <button type="button" class="app-slides__play">❚❚ 停止</button>
+            <button type="button" data-i="0" class="is-on" aria-pressed="true">案件一覧</button>
+            <button type="button" data-i="1" aria-pressed="false">図面と拾い</button>
+            <button type="button" data-i="2" aria-pressed="false">材料の集計</button>
+            <button type="button" data-i="3" aria-pressed="false">見積の下書き</button>
+            <button type="button" data-i="4" aria-pressed="false">出力</button>
+            <button type="button" data-i="5" aria-pressed="false">拾いの決まり</button>
+          </div>
+          <figcaption>画面は完成イメージです。氏名・会社名・案件・金額はすべて架空です。</figcaption>
         </figure>
       </div>
       <p>いずれも、<strong>実際の中小企業の仕事をもとに作っています。</strong>机上の試作品ではありません。</p>
@@ -322,5 +384,6 @@
   </div>
 </footer>
 <script src="../script.js"></script>
+<script src="../js/app-slides.js?v=1" defer></script>
 </body>
 </html>

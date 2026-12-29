@@ -1872,3 +1872,13 @@ button { font-family: inherit; }
   .app-effect__from { font-size: 16px; }
   .app-effect__to strong { font-size: 32px; }
 }
+/* アプリ画面の自動切り替え 2026-12-29 */
+.app-slides { display: grid; background: #f3f5f8; }
+.app-slides > picture { grid-area: 1 / 1; visibility: hidden; }
+.app-slides > picture.is-on { visibility: visible; }
+.app-slides__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 10px 12px; background: #0d2c4b; }
+.app-slides__nav button { font: inherit; font-size: 12px; font-weight: 700; line-height: 1.6; color: #bcd2ea; background: transparent; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.app-slides__nav button.is-on { background: #2f74c0; border-color: #2f74c0; color: #fff; }
+.app-slides__nav button:focus-visible { outline: 2px solid #7cc0f2; outline-offset: 2px; }
+.app-slides__nav .app-slides__play { min-width: 76px; color: #fff; border-color: rgba(255,255,255,.55); }
+@media (max-width: 700px) { .app-slides__nav button { font-size: 11px; padding: 4px 9px; } }
