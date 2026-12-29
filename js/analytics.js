@@ -5,8 +5,8 @@
      Clarityは既定で入力欄の中身を伏せて記録する（プライバシーポリシーにも明記）
    ・IDが空のあいだは何も動かない（差し替え前に公開しても害がない） */
 (function () {
-  var GA_ID = '';        // ← Googleアナリティクスの測定ID（G- で始まる）
-  var CLARITY_ID = '';   // ← Clarity のプロジェクトID
+  var GA_ID = 'G-LS1K9DJNJS';        // ← Googleアナリティクスの測定ID（G- で始まる）
+  var CLARITY_ID = '100iv2ogro1';   // ← Clarity のプロジェクトID
 
   if (location.hostname !== 'cbm-corp.net') return;
 
