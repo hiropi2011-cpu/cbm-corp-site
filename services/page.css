@@ -533,3 +533,17 @@
 @media (max-width: 400px) {
   .subpage-num { font-size: 9px; letter-spacing: .1em; padding: 5px 10px; }
 }
+
+
+/* ===== 2026-12-30 点検の直し ===== */
+/* 箱の並びのすぐ下の文が、箱にくっついていた */
+.feature-grid + p { margin-top: 24px; }
+/* アプリのページの、よくあるご質問 */
+.faq-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.faq-list li { padding: 20px 0 22px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.95; color: var(--ink); }
+.faq-list strong { display: block; margin-bottom: 6px; font-size: 16px; }
+/* 特許の仕組みの図 */
+.concept-shot { margin: 0 0 56px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+.concept-shot img { display: block; width: 100%; height: 340px; object-fit: contain; }
+.concept-shot figcaption { padding: 13px 20px; background: var(--bg-soft); border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-mute); text-align: center; }
+@media (max-width: 600px) { .concept-shot img { height: 230px; } }

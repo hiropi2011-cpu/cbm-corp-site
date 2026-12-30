@@ -86,7 +86,27 @@
   }
 
   // ------------------------------------------------
-  // Contact form (demo)
+  // 押したボタンに合わせて「ご用件」を選んでおく（?topic=app ／ ?topic=patent）
+  // ------------------------------------------------
+  const typeSelect = document.getElementById('f-type');
+  if (typeSelect) {
+    const topics = { app: '特注アプリのご相談', patent: '特許ライセンス相談' };
+    const pick = (key) => { if (topics[key]) typeSelect.value = topics[key]; };
+    pick(new URLSearchParams(location.search).get('topic'));
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-topic]');
+      if (!a) return;
+      pick(a.dataset.topic);
+      // 同じページの中なら、読み込み直さずにフォームへ動く
+      if ((a.getAttribute('href') || '').startsWith('?')) {
+        e.preventDefault();
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+
+  // ------------------------------------------------
+  // Contact form
   // ------------------------------------------------
   const form = document.getElementById('contact-form');
   const success = document.getElementById('form-success');
